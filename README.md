@@ -70,3 +70,14 @@ qué entradas están grabando y la calibración de cada entrada (para la OLED):
 ```
 
 Presión = (voltaje − offset) / pendiente, en psi.
+
+## Firmware de la PCB
+
+`firmware/innlab_pcb/innlab_pcb.ino` (Arduino IDE, placa *ESP32 Dev Module*).
+
+1. Instala desde el Gestor de librerías: **ArduinoJson** (v7), **INA226_WE**, **Adafruit SH110X** y **Adafruit GFX**.
+2. Arriba del archivo, en CONFIGURACIÓN, pon el nombre de la PCB (`PCB-01`, `PCB-02`…; uno distinto por placa),
+   el WiFi y el `DEVICE_TOKEN` del `.env` del servidor.
+3. Carga el programa. La PCB aparece sola en la web en cuanto envía su primer dato.
+
+Para probar la web sin hardware: `python herramientas/simular_pcb.py http://18.223.251.115:8000 <DEVICE_TOKEN> PCB-99`
