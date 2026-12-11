@@ -17,6 +17,19 @@ app/calculos.py      Calibración (recta), presión, energía (Wh)
 app/routers/pcb.py   POST /api/pcb/lectura  (lo usa la PCB)
 app/routers/web.py   Endpoints de la web (/api/estado, /api/registros, …)
 deploy/              Servicio systemd y limpieza de tablas viejas
+web/                 Página web (React + Vite). web/dist ya viene compilada.
+```
+
+## Página web
+
+La API sirve la página compilada que está en `web/dist`, así que el servidor no
+necesita Node. Para modificarla (en un PC con Node 18+):
+
+```bash
+cd web
+npm install
+API_URL=http://18.223.251.115:8000 npm run dev   # desarrollo, contra la API de AWS
+npm run build                                  # genera web/dist; súbelo con git
 ```
 
 Las tablas se crean solas al arrancar, junto con las calibraciones de fábrica

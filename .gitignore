@@ -4,5 +4,4 @@ __pycache__/
 venv/
 .venv/
 web/node_modules/
-web/dist/
 *.log
